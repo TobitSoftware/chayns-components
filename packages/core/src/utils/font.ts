@@ -60,8 +60,10 @@ export const getHeadlineColorSelector = (data: ParagraphFormat[]) => {
             return;
         }
 
-        if (path === 'button' && backgroundColor) {
-            themeResult[`${path}BackgroundColor`] = backgroundColor;
+        if (path === 'button') {
+            if (backgroundColor) {
+                themeResult[`${path}BackgroundColor`] = backgroundColor;
+            }
 
             if (color) {
                 themeResult[`${path}Color`] = color;
