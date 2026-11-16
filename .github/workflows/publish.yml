@@ -58,7 +58,7 @@ jobs:
           NPM_CONFIG_PROVENANCE: true
         run: |
           set -euo pipefail
-          lerna publish from-package --yes --dist-tag "$TAG"
+          npx lerna publish from-package --yes --dist-tag "$TAG"
 
       - name: Generate and upload docs
         run: npm run generate:docs
