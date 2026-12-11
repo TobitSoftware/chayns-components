@@ -69,8 +69,6 @@ export const postImage = async ({
         return undefined;
     }
 
-    // const body = await getFileAsArrayBuffer(file);
-
     const body = new FormData();
 
     body.append('File', file);
@@ -83,13 +81,10 @@ export const postImage = async ({
         });
     }
 
-    const { imageServiceUrl, imageResizerUrl } = getUploadUrls(uploadUrls);
+    const { imageServiceUrl } = getUploadUrls(uploadUrls);
     const targetPath = uploadPath ?? (shouldUploadImageToSite ? site.id : user.personId);
 
-    const url =
-        file.size > 10 * 1024 * 1024
-            ? `${imageResizerUrl}/${targetPath}`
-            : `${imageServiceUrl}/${targetPath}`;
+    const url = `${imageServiceUrl}/${targetPath}`;
 
     const response = await fetch(url, {
         body,
