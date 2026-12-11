@@ -45,6 +45,10 @@ interface PostImageOptions {
      * Overrides the globally configured upload service URLs for this upload.
      */
     uploadUrls?: Partial<UploadUrls>;
+    /**
+     * Options for customizing the uploaded image.
+     */
+    imageOptions?: Record<string, unknown>;
 }
 
 /**
@@ -55,6 +59,7 @@ export const postImage = async ({
     shouldUploadImageToSite,
     uploadPath,
     uploadUrls,
+    imageOptions,
 }: PostImageOptions): Promise<PostImageResult | undefined> => {
     const { accessToken } = await getAccessToken();
     const user = getUser();
@@ -69,6 +74,14 @@ export const postImage = async ({
     const body = new FormData();
 
     body.append('File', file);
+
+    if (imageOptions) {
+        Object.entries(imageOptions).forEach(([key, value]) => {
+            if (value !== undefined) {
+                body.append(key, String(value));
+            }
+        });
+    }
 
     const { imageServiceUrl, imageResizerUrl } = getUploadUrls(uploadUrls);
     const targetPath = uploadPath ?? (shouldUploadImageToSite ? site.id : user.personId);

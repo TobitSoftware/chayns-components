@@ -16,6 +16,10 @@ interface UploadFilesOptions {
      * Overrides the globally configured upload service URLs for this upload.
      */
     uploadUrls?: Partial<UploadUrls>;
+    /**
+     * Options for customizing the uploaded image.
+     */
+    fileOptions?: Record<string, unknown>;
 }
 
 export const uploadFile = async ({
@@ -24,6 +28,7 @@ export const uploadFile = async ({
     shouldUploadImageToSite,
     uploadPath,
     uploadUrls,
+    fileOptions,
 }: UploadFilesOptions): Promise<void> => {
     if (!fileToUpload || (fileToUpload.state !== undefined && fileToUpload.state !== 'none')) {
         return;
@@ -46,6 +51,7 @@ export const uploadFile = async ({
             shouldUploadImageToSite,
             uploadPath,
             uploadUrls,
+            imageOptions: fileOptions,
         });
 
         if (uploadedImage) {
