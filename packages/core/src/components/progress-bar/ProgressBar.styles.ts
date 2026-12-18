@@ -84,8 +84,8 @@ type StyledProgressBarLabelProps = WithTheme<{
 
 export const StyledProgressBarLabel = styled.div<StyledProgressBarLabelProps>`
     font-size: 85%;
-    color: ${({ theme, $shouldShowLabelInline }: StyledProgressBarLabelProps) =>
-        $shouldShowLabelInline ? theme['100'] : theme.headline};
+    color: ${({ theme, $shouldShowLabelInline, $primaryColor }: StyledProgressBarLabelProps) =>
+        $primaryColor ?? ($shouldShowLabelInline ? theme['100'] : theme.headline)};
     white-space: nowrap;
 
     ${({ $colorSplitPosition, $primaryColor, $secondaryColor, theme }) =>
