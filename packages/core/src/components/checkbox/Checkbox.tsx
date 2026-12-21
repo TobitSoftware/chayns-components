@@ -137,7 +137,12 @@ const Checkbox: FC<CheckboxProps> = ({
     });
 
     return (
-        <StyledCheckbox ref={checkboxRootRef} className="beta-chayns-checkbox">
+        <StyledCheckbox
+            ref={checkboxRootRef}
+            className="beta-chayns-checkbox"
+            $shouldHideLabel={!children}
+            $shouldShowAsSwitch={shouldShowAsSwitch}
+        >
             <StyledCheckboxInput
                 ref={checkboxInputRef}
                 checked={isChecked}
@@ -149,6 +154,7 @@ const Checkbox: FC<CheckboxProps> = ({
 
             <StyledCheckboxBoxWrapper
                 $shouldShowAsSwitch={shouldShowAsSwitch}
+                $shouldHideLabel={!children}
                 style={{
                     top: shouldShowCentered ? '50%' : checkboxTop,
                     transform: shouldShowCentered ? 'translateY(-50%)' : undefined,

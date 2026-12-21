@@ -3,11 +3,22 @@ import type { CSSProperties } from 'react';
 import type { WithTheme } from '../color-scheme-provider/ColorSchemeProvider';
 import type { CheckboxProps } from './Checkbox';
 
-export const StyledCheckbox = styled.div`
+type StyledCheckboxProps = WithTheme<{
+    $shouldHideLabel?: boolean;
+    $shouldShowAsSwitch?: CheckboxProps['shouldShowAsSwitch'];
+}>;
+
+export const StyledCheckbox = styled.div<StyledCheckboxProps>`
     align-items: center;
     display: flex;
     position: relative;
-    width: 100%;
+    width: ${({ $shouldHideLabel, $shouldShowAsSwitch }) => {
+        if (!$shouldHideLabel) {
+            return '100%';
+        }
+
+        return $shouldShowAsSwitch ? '44px' : '16px';
+    }};
     min-height: 20px;
 `;
 
@@ -29,6 +40,7 @@ export const StyledCheckboxInput = styled.input`
 
 type StyledCheckboxBoxWrapperProps = WithTheme<{
     $shouldShowAsSwitch?: CheckboxProps['shouldShowAsSwitch'];
+    $shouldHideLabel?: boolean;
 }>;
 
 export const StyledCheckboxBoxWrapper = styled.div<StyledCheckboxBoxWrapperProps>`
@@ -37,11 +49,22 @@ export const StyledCheckboxBoxWrapper = styled.div<StyledCheckboxBoxWrapperProps
     height: 16px;
     position: absolute;
 
-    ${({ $shouldShowAsSwitch }) =>
-        $shouldShowAsSwitch &&
-        css`
-            right: 42px;
-        `}
+    ${({ $shouldHideLabel, $shouldShowAsSwitch }) => {
+        if ($shouldHideLabel) {
+            return css`
+                width: ${$shouldShowAsSwitch ? '44px' : '16px'};
+                left: 0;
+            `;
+        }
+
+        if ($shouldShowAsSwitch) {
+            return css`
+                right: 42px;
+            `;
+        }
+
+        return undefined;
+    }}
 `;
 
 type StyledCheckboxBoxProps = WithTheme<{
