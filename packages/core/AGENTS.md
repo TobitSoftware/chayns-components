@@ -824,7 +824,6 @@ import { Checkbox } from '@chayns-components/core';
 | `onChange`                         | `ChangeEventHandler<HTMLInputElement> \| undefined`                              | no       | Function to be executed if the checked value changes                         |
 | `shouldChangeOnLabelClick`         | `boolean \| undefined`                                                           | no       | Whether the label should change the state of the checkbox                    |
 | `shouldEnableKeyboardHighlighting` | `boolean \| undefined`                                                           | no       | Enables keyboard-only focus highlighting.                                    |
-| `shouldHideLabel`                  | `boolean \| undefined`                                                           | no       | Whether the checkbox or switch label should be hidden                        |
 | `shouldShowAsSwitch`               | `boolean \| undefined`                                                           | no       | Changes the design to use switch instead of checkbox                         |
 | `shouldShowCentered`               | `boolean \| undefined`                                                           | no       | Whether the Checkbox should be displayed centered to the label or at the top |
 
