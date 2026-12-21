@@ -11,7 +11,7 @@ export const StyledPresetColor = styled.div<StyledPresetColorProps>`
     overflow: hidden;
     border-radius: 50px;
     border: ${({ $isSelected }) =>
-        $isSelected ? '2px solid rgba(255, 255, 255, 1)' : '1px solid rgba(160, 160, 160, 0.3)'};
+        $isSelected ? '2px solid var(--chayns-color--009)' : '1px solid rgba(160, 160, 160, 0.3)'};
 `;
 
 type StyledPresetColorColorProps = WithTheme<{ $color: string; $isSelected?: boolean }>;
