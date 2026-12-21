@@ -64,6 +64,10 @@ export type CheckboxProps = {
      */
     shouldChangeOnLabelClick?: boolean;
     /**
+     * Whether the checkbox or switch label should be hidden
+     */
+    shouldHideLabel?: boolean;
+    /**
      * Changes the design to use switch instead of checkbox
      */
     shouldShowAsSwitch?: boolean;
@@ -89,6 +93,7 @@ const Checkbox: FC<CheckboxProps> = ({
     labelClassName,
     onChange,
     shouldShowAsSwitch,
+    shouldHideLabel = false,
     borderRadius,
     colors,
     shouldShowCentered = false,
@@ -166,15 +171,17 @@ const Checkbox: FC<CheckboxProps> = ({
                     $borderColor={colors?.borderColor}
                 />
             </StyledCheckboxBoxWrapper>
-            <StyledCheckboxLabel
-                className={labelClassName}
-                $isDisabled={isDisabled}
-                $shouldChangeOnLabelClick={shouldChangeOnLabelClick}
-                $shouldShowAsSwitch={shouldShowAsSwitch}
-                htmlFor={shouldChangeOnLabelClick ? uuid : undefined}
-            >
-                {children}
-            </StyledCheckboxLabel>
+            {!shouldHideLabel && (
+                <StyledCheckboxLabel
+                    className={labelClassName}
+                    $isDisabled={isDisabled}
+                    $shouldChangeOnLabelClick={shouldChangeOnLabelClick}
+                    $shouldShowAsSwitch={shouldShowAsSwitch}
+                    htmlFor={shouldChangeOnLabelClick ? uuid : undefined}
+                >
+                    {children}
+                </StyledCheckboxLabel>
+            )}
         </StyledCheckbox>
     );
 };
