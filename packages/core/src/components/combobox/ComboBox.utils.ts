@@ -102,11 +102,9 @@ export const getComboBoxWidthResult = ({
     const desiredBodyMinWidth = maxItemWidth + COMBO_BOX_DROPDOWN_HORIZONTAL_PADDING_PX;
 
     if (shouldDropDownUseMaxItemWidth) {
-        const width = clampToParentWidth(desiredBodyMinWidth, parentWidth);
-
         return {
-            minWidth: width,
-            bodyMinWidth: width,
+            minWidth: desiredBodyMinWidth,
+            bodyMinWidth: desiredBodyMinWidth,
         };
     }
 
