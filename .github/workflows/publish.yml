@@ -58,7 +58,23 @@ jobs:
           NPM_CONFIG_PROVENANCE: true
         run: |
           set -euo pipefail
-          npx lerna publish from-package --yes --dist-tag "$TAG"
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            if npx lerna publish from-package --yes --dist-tag "$TAG" 2>&1 | tee "$log"; then
+              break
+            else
+              statuses=("${PIPESTATUS[@]}")
+            fi
+            if (( statuses[1] != 0 )); then
+              exit "${statuses[1]}"
+            fi
+            if (( attempt == 3 )) || ! grep -Fq 'TLOG_CREATE_ENTRY_ERROR error creating tlog entry - (500)' "$log"; then
+              exit "${statuses[0]}"
+            fi
+            echo "::warning::Transparency log returned HTTP 500; retrying publish."
+            sleep $((attempt * 300))
+          done
 
       - name: Generate and upload docs
         run: npm run generate:docs
