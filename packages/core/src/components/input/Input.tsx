@@ -44,15 +44,7 @@ export interface InputRef {
 }
 
 type InputMode =
-    | 'email'
-    | 'search'
-    | 'tel'
-    | 'text'
-    | 'url'
-    | 'none'
-    | 'numeric'
-    | 'decimal'
-    | undefined;
+    'email' | 'search' | 'tel' | 'text' | 'url' | 'none' | 'numeric' | 'decimal' | undefined;
 
 type AutoComplete =
     | 'on'
@@ -219,7 +211,6 @@ const Input = forwardRef<InputRef, InputProps>(
         ref,
     ) => {
         const [hasValue, setHasValue] = useState(typeof value === 'string' && value !== '');
-        const [placeholderWidth, setPlaceholderWidth] = useState(0);
 
         const areaProvider = useContext(AreaContext);
 
@@ -234,11 +225,10 @@ const Input = forwardRef<InputRef, InputProps>(
 
         const placeholderSize = useElementSize(placeholderRef);
 
-        useEffect(() => {
-            if (placeholderSize && shouldShowOnlyBottomBorder) {
-                setPlaceholderWidth(placeholderSize.width + 5);
-            }
-        }, [placeholderSize, shouldShowOnlyBottomBorder]);
+        const shouldMovePlaceholder =
+            hasValue && !shouldRemainPlaceholder && !shouldPreventPlaceholderAnimation;
+        const placeholderWidth =
+            shouldShowOnlyBottomBorder && shouldMovePlaceholder ? (placeholderSize?.width ?? 0) : 0;
 
         const handleClearIconClick = useCallback(() => {
             if (inputRef.current) {
@@ -324,20 +314,14 @@ const Input = forwardRef<InputRef, InputProps>(
         const placeholderColor = color?.placeholder;
 
         const labelPosition = useMemo(() => {
-            if (hasValue && !shouldRemainPlaceholder && !shouldPreventPlaceholderAnimation) {
+            if (shouldMovePlaceholder) {
                 return shouldShowOnlyBottomBorder
-                    ? { right: 3, top: -1.5 }
+                    ? { right: 3, top: -1.5, maxWidth: '50%' }
                     : { bottom: size === InputSize.Small ? -4 : -10, right: -6 };
             }
 
             return { left: -1, top: -1.5 };
-        }, [
-            hasValue,
-            shouldPreventPlaceholderAnimation,
-            shouldRemainPlaceholder,
-            shouldShowOnlyBottomBorder,
-            size,
-        ]);
+        }, [shouldMovePlaceholder, shouldShowOnlyBottomBorder, size]);
 
         const inputElement = useMemo(
             () => (

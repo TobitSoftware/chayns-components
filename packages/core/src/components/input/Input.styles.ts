@@ -129,10 +129,13 @@ type StyledInputFieldProps = WithTheme<{
 export const StyledInputField = styled.input<StyledInputFieldProps>`
     background: none;
     border: none;
+    box-sizing: border-box;
     color: ${({ theme, $color, $isInvalid }: StyledInputFieldProps) =>
         $color ?? ($isInvalid ? theme.wrong : theme.text)};
     padding: 0;
-    width: ${({ $placeholderWidth }) => `calc(100% - ${$placeholderWidth}px)`};
+    padding-right: ${({ $placeholderWidth }) =>
+        $placeholderWidth ? `calc(min(50%, ${$placeholderWidth}px) + 5px)` : '0'};
+    width: 100%;
     line-height: 1em;
 
     ${({ $shouldShowCenteredContent }) =>
