@@ -189,12 +189,10 @@ const ComboBox = forwardRef<ComboBoxRef, ComboBoxProps>(
                 height += lists.length * 38;
             }
 
-            if (effectiveMaxHeight < height) {
-                height = effectiveMaxHeight;
-            }
-
-            return height;
-        }, [effectiveMaxHeight, lists, shouldShowBigImage]);
+            // Keep the positioning input independent from the space measured during the previous
+            // opening. The rendered body is constrained separately by effectiveMaxHeight.
+            return Math.min(maxHeight, height);
+        }, [lists, maxHeight, shouldShowBigImage]);
 
         const handleInputFocus: FocusEventHandler<HTMLInputElement> = useCallback(
             (event) => {

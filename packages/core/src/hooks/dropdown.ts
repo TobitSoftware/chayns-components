@@ -204,10 +204,16 @@ export const useDropdownPosition = ({
             lockedTopAlignmentRef.current = null;
         }
 
+        let delayedCalculation: number | undefined;
+
         const handleResize = () => {
             calculateCoordinates();
 
-            setTimeout(calculateCoordinates, 300);
+            window.clearTimeout(delayedCalculation);
+
+            if (shouldShowDropdown) {
+                delayedCalculation = window.setTimeout(calculateCoordinates, 300);
+            }
         };
 
         handleResize();
@@ -218,6 +224,7 @@ export const useDropdownPosition = ({
 
         return () => {
             window.removeEventListener('resize', handleResize);
+            window.clearTimeout(delayedCalculation);
         };
     }, [calculateCoordinates, shouldShowDropdown]);
 
